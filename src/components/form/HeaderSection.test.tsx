@@ -15,7 +15,7 @@ function createDefaultHeaderData(): HeaderData {
 }
 
 describe("HeaderSection", () => {
-  it("renders all input fields with labels", () => {
+  it("renders always-visible input fields with labels", () => {
     render(
       <HeaderSection
         data={createDefaultHeaderData()}
@@ -28,8 +28,129 @@ describe("HeaderSection", () => {
     expect(screen.getByLabelText(/Location/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Phone/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Email/)).toBeInTheDocument();
+  });
+
+  it("hides optional fields when their values are empty", () => {
+    render(
+      <HeaderSection
+        data={createDefaultHeaderData()}
+        errors={{}}
+        onChange={() => {}}
+      />
+    );
+
+    // GitHub and Portfolio URL inputs should not be visible when values are empty
+    expect(screen.queryByLabelText(/GitHub URL/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/Portfolio URL/)).not.toBeInTheDocument();
+  });
+
+  it("shows optional fields when their values are non-empty", () => {
+    const data: HeaderData = {
+      fullName: "John Doe",
+      location: "San Francisco, CA",
+      phone: "+1 555-0123",
+      email: "john@example.com",
+      githubUrl: "https://github.com/johndoe",
+      portfolioUrl: "https://johndoe.dev",
+    };
+
+    render(
+      <HeaderSection data={data} errors={{}} onChange={() => {}} />
+    );
+
     expect(screen.getByLabelText(/GitHub URL/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Portfolio URL/)).toBeInTheDocument();
+  });
+
+  it("renders toggle checkboxes for optional fields", () => {
+    render(
+      <HeaderSection
+        data={createDefaultHeaderData()}
+        errors={{}}
+        onChange={() => {}}
+      />
+    );
+
+    expect(screen.getByLabelText(/I have a GitHub/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/I have a Portfolio/)).toBeInTheDocument();
+  });
+
+  it("shows GitHub URL field when toggle is activated", () => {
+    render(
+      <HeaderSection
+        data={createDefaultHeaderData()}
+        errors={{}}
+        onChange={() => {}}
+      />
+    );
+
+    const githubToggle = screen.getByLabelText(/I have a GitHub/);
+    fireEvent.click(githubToggle);
+
+    expect(screen.getByLabelText(/GitHub URL/)).toBeInTheDocument();
+  });
+
+  it("shows Portfolio URL field when toggle is activated", () => {
+    render(
+      <HeaderSection
+        data={createDefaultHeaderData()}
+        errors={{}}
+        onChange={() => {}}
+      />
+    );
+
+    const portfolioToggle = screen.getByLabelText(/I have a Portfolio/);
+    fireEvent.click(portfolioToggle);
+
+    expect(screen.getByLabelText(/Portfolio URL/)).toBeInTheDocument();
+  });
+
+  it("clears GitHub URL and hides field when toggle is deactivated", () => {
+    const onChange = vi.fn();
+    const data: HeaderData = {
+      fullName: "John Doe",
+      location: "",
+      phone: "",
+      email: "",
+      githubUrl: "https://github.com/johndoe",
+      portfolioUrl: "",
+    };
+
+    render(
+      <HeaderSection data={data} errors={{}} onChange={onChange} />
+    );
+
+    const githubToggle = screen.getByLabelText(/I have a GitHub/);
+    fireEvent.click(githubToggle);
+
+    expect(onChange).toHaveBeenCalledWith({
+      ...data,
+      githubUrl: "",
+    });
+  });
+
+  it("clears Portfolio URL and hides field when toggle is deactivated", () => {
+    const onChange = vi.fn();
+    const data: HeaderData = {
+      fullName: "John Doe",
+      location: "",
+      phone: "",
+      email: "",
+      githubUrl: "",
+      portfolioUrl: "https://johndoe.dev",
+    };
+
+    render(
+      <HeaderSection data={data} errors={{}} onChange={onChange} />
+    );
+
+    const portfolioToggle = screen.getByLabelText(/I have a Portfolio/);
+    fireEvent.click(portfolioToggle);
+
+    expect(onChange).toHaveBeenCalledWith({
+      ...data,
+      portfolioUrl: "",
+    });
   });
 
   it("marks full name as required", () => {
@@ -45,7 +166,7 @@ describe("HeaderSection", () => {
     expect(fullNameInput).toBeRequired();
   });
 
-  it("enforces maxLength on inputs", () => {
+  it("enforces maxLength on always-visible inputs", () => {
     render(
       <HeaderSection
         data={createDefaultHeaderData()}
@@ -64,6 +185,22 @@ describe("HeaderSection", () => {
     );
     expect(screen.getByLabelText(/Phone/)).toHaveAttribute("maxLength", "20");
     expect(screen.getByLabelText(/Email/)).toHaveAttribute("maxLength", "254");
+  });
+
+  it("enforces maxLength on optional inputs when visible", () => {
+    const data: HeaderData = {
+      fullName: "John",
+      location: "",
+      phone: "",
+      email: "",
+      githubUrl: "https://github.com/johndoe",
+      portfolioUrl: "https://johndoe.dev",
+    };
+
+    render(
+      <HeaderSection data={data} errors={{}} onChange={() => {}} />
+    );
+
     expect(screen.getByLabelText(/GitHub URL/)).toHaveAttribute(
       "maxLength",
       "200"
@@ -180,5 +317,210 @@ describe("HeaderSection", () => {
 
     const fullNameInput = screen.getByLabelText(/Full Name/);
     expect(fullNameInput.className).toContain("min-h-[44px]");
+  });
+
+  it("toggle checkboxes reflect data state on load", () => {
+    const data: HeaderData = {
+      fullName: "John",
+      location: "",
+      phone: "",
+      email: "",
+      githubUrl: "https://github.com/johndoe",
+      portfolioUrl: "",
+    };
+
+    render(
+      <HeaderSection data={data} errors={{}} onChange={() => {}} />
+    );
+
+    const githubToggle = screen.getByLabelText(/I have a GitHub/) as HTMLInputElement;
+    const portfolioToggle = screen.getByLabelText(/I have a Portfolio/) as HTMLInputElement;
+
+    expect(githubToggle.checked).toBe(true);
+    expect(portfolioToggle.checked).toBe(false);
+  });
+
+  describe("GitHub toggle accessibility and styling (Task 5.2)", () => {
+    it("GitHub toggle checkbox has focus ring classes for visible focus indicator", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const githubToggle = screen.getByLabelText(/I have a GitHub/);
+      expect(githubToggle.className).toContain("focus:ring-2");
+      expect(githubToggle.className).toContain("focus:ring-blue-500");
+      expect(githubToggle.className).toContain("focus:ring-offset-2");
+    });
+
+    it("GitHub toggle checkbox has dark mode variants", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const githubToggle = screen.getByLabelText(/I have a GitHub/);
+      expect(githubToggle.className).toContain("dark:border-gray-600");
+      expect(githubToggle.className).toContain("dark:bg-gray-800");
+    });
+
+    it("GitHub toggle is a native checkbox input wrapped in a label", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const githubToggle = screen.getByLabelText(/I have a GitHub/);
+      expect(githubToggle.tagName).toBe("INPUT");
+      expect(githubToggle).toHaveAttribute("type", "checkbox");
+      // Verify it's wrapped in a label (accessible name comes from wrapping label)
+      expect(githubToggle.closest("label")).not.toBeNull();
+    });
+
+    it("GitHub toggle exposes checked state when active", () => {
+      const data: HeaderData = {
+        fullName: "John",
+        location: "",
+        phone: "",
+        email: "",
+        githubUrl: "https://github.com/johndoe",
+        portfolioUrl: "",
+      };
+
+      render(
+        <HeaderSection data={data} errors={{}} onChange={() => {}} />
+      );
+
+      const githubToggle = screen.getByLabelText(/I have a GitHub/) as HTMLInputElement;
+      expect(githubToggle.checked).toBe(true);
+    });
+
+    it("GitHub toggle exposes unchecked state when inactive", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const githubToggle = screen.getByLabelText(/I have a GitHub/) as HTMLInputElement;
+      expect(githubToggle.checked).toBe(false);
+    });
+
+    it("GitHub toggle label has dark mode text variant", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const githubToggle = screen.getByLabelText(/I have a GitHub/);
+      const label = githubToggle.closest("label");
+      expect(label?.className).toContain("dark:text-gray-300");
+    });
+  });
+
+  describe("Portfolio toggle accessibility and styling (Task 5.3)", () => {
+    it("Portfolio toggle checkbox has focus ring classes for visible focus indicator", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const portfolioToggle = screen.getByLabelText(/I have a Portfolio/);
+      expect(portfolioToggle.className).toContain("focus:ring-2");
+      expect(portfolioToggle.className).toContain("focus:ring-blue-500");
+      expect(portfolioToggle.className).toContain("focus:ring-offset-2");
+    });
+
+    it("Portfolio toggle checkbox has dark mode variants", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const portfolioToggle = screen.getByLabelText(/I have a Portfolio/);
+      expect(portfolioToggle.className).toContain("dark:border-gray-600");
+      expect(portfolioToggle.className).toContain("dark:bg-gray-800");
+    });
+
+    it("Portfolio toggle is a native checkbox input wrapped in a label", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const portfolioToggle = screen.getByLabelText(/I have a Portfolio/);
+      expect(portfolioToggle.tagName).toBe("INPUT");
+      expect(portfolioToggle).toHaveAttribute("type", "checkbox");
+      // Verify it's wrapped in a label (accessible name comes from wrapping label)
+      expect(portfolioToggle.closest("label")).not.toBeNull();
+    });
+
+    it("Portfolio toggle exposes checked state when active", () => {
+      const data: HeaderData = {
+        fullName: "",
+        location: "",
+        phone: "",
+        email: "",
+        githubUrl: "",
+        portfolioUrl: "https://myportfolio.com",
+      };
+
+      render(
+        <HeaderSection data={data} errors={{}} onChange={() => {}} />
+      );
+
+      const portfolioToggle = screen.getByLabelText(/I have a Portfolio/) as HTMLInputElement;
+      expect(portfolioToggle.checked).toBe(true);
+    });
+
+    it("Portfolio toggle exposes unchecked state when inactive", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const portfolioToggle = screen.getByLabelText(/I have a Portfolio/) as HTMLInputElement;
+      expect(portfolioToggle.checked).toBe(false);
+    });
+
+    it("Portfolio toggle label has dark mode text variant", () => {
+      render(
+        <HeaderSection
+          data={createDefaultHeaderData()}
+          errors={{}}
+          onChange={() => {}}
+        />
+      );
+
+      const portfolioToggle = screen.getByLabelText(/I have a Portfolio/);
+      const label = portfolioToggle.closest("label");
+      expect(label?.className).toContain("dark:text-gray-300");
+    });
   });
 });

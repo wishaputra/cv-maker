@@ -34,7 +34,7 @@ export default function CVForm({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 transition-colors">
       <HeaderSection
         data={data.header}
         errors={errors}
@@ -71,18 +71,18 @@ export default function CVForm({
         onChange={(certifications) => onChange({ ...data, certifications })}
       />
 
-      <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-200">
+      <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
         <button
           type="button"
           onClick={onExport}
-          className="min-w-[44px] min-h-[44px] px-6 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          className="min-w-[44px] min-h-[44px] px-6 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 rounded-md shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 disabled:bg-gray-400 disabled:dark:bg-gray-600 disabled:dark:text-gray-400 disabled:cursor-not-allowed"
         >
           Export PDF
         </button>
         <button
           type="button"
           onClick={handleClear}
-          className="min-w-[44px] min-h-[44px] px-6 py-2 text-sm font-medium text-red-600 bg-white hover:bg-red-50 border border-red-300 rounded-md shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+          className="min-w-[44px] min-h-[44px] px-6 py-2 text-sm font-medium text-red-600 bg-white hover:bg-red-50 border border-red-300 rounded-md shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:text-red-400 dark:bg-gray-800 dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-offset-gray-800 disabled:dark:bg-gray-600 disabled:dark:text-gray-400 disabled:cursor-not-allowed"
         >
           Clear Data
         </button>

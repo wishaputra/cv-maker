@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import CVForm from "@/components/CVForm";
 import { CVPreview } from "@/components/CVPreview";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useAutoSave, loadSavedData } from "@/hooks/useAutoSave";
 import { useExport } from "@/hooks/useExport";
 import { validate } from "@/lib/validation";
@@ -58,25 +59,28 @@ export default function Home() {
   // Show a minimal loading state until client-side hydration is complete
   if (!mounted) {
     return (
-      <main className="min-h-screen overflow-x-hidden">
+      <main className="min-h-screen overflow-x-hidden dark:bg-gray-950">
         <div className="flex items-center justify-center min-h-screen">
-          <p className="text-gray-500">Loading...</p>
+          <p className="text-gray-500 dark:text-gray-400">Loading...</p>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden">
+    <main className="min-h-screen overflow-x-hidden dark:bg-gray-950">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 py-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
-            CV Maker
-          </h1>
-          <p className="mt-1 text-sm text-gray-600">
-            Fill in your details and export a professional PDF resume.
-          </p>
+      <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 px-4 py-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">
+              CV Maker
+            </h1>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+              Fill in your details and export a professional PDF resume.
+            </p>
+          </div>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -84,11 +88,11 @@ export default function Home() {
       {saveError && (
         <div
           role="alert"
-          className="bg-yellow-50 border-b border-yellow-200 px-4 py-3 sm:px-6 lg:px-8"
+          className="bg-yellow-50 dark:bg-yellow-900/30 border-b border-yellow-200 dark:border-yellow-700 px-4 py-3 sm:px-6 lg:px-8"
         >
           <div className="max-w-7xl mx-auto flex items-center gap-2">
             <svg
-              className="h-5 w-5 text-yellow-600 shrink-0"
+              className="h-5 w-5 text-yellow-600 dark:text-yellow-400 shrink-0"
               fill="currentColor"
               viewBox="0 0 20 20"
               aria-hidden="true"
@@ -99,7 +103,7 @@ export default function Home() {
                 clipRule="evenodd"
               />
             </svg>
-            <p className="text-sm text-yellow-800">{saveError}</p>
+            <p className="text-sm text-yellow-800 dark:text-yellow-200">{saveError}</p>
           </div>
         </div>
       )}
@@ -108,12 +112,12 @@ export default function Home() {
       {exportError && (
         <div
           role="alert"
-          className="bg-red-50 border-b border-red-200 px-4 py-3 sm:px-6 lg:px-8"
+          className="bg-red-50 dark:bg-red-900/30 border-b border-red-200 dark:border-red-700 px-4 py-3 sm:px-6 lg:px-8"
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <svg
-                className="h-5 w-5 text-red-600 shrink-0"
+                className="h-5 w-5 text-red-600 dark:text-red-400 shrink-0"
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 aria-hidden="true"
@@ -124,12 +128,12 @@ export default function Home() {
                   clipRule="evenodd"
                 />
               </svg>
-              <p className="text-sm text-red-800">{exportError}</p>
+              <p className="text-sm text-red-800 dark:text-red-200">{exportError}</p>
             </div>
             <button
               type="button"
               onClick={handleExport}
-              className="min-w-[44px] min-h-[44px] px-3 py-1 text-sm font-medium text-red-700 bg-red-100 hover:bg-red-200 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+              className="min-w-[44px] min-h-[44px] px-3 py-1 text-sm font-medium text-red-700 dark:text-red-200 bg-red-100 dark:bg-red-900/50 hover:bg-red-200 dark:hover:bg-red-800/50 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
             >
               Retry
             </button>
@@ -139,10 +143,10 @@ export default function Home() {
 
       {/* Loading overlay for export */}
       {exporting && (
-        <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 shadow-xl flex items-center gap-3">
+        <div className="fixed inset-0 bg-black/30 dark:bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-xl flex items-center gap-3">
             <svg
-              className="animate-spin h-5 w-5 text-blue-600"
+              className="animate-spin h-5 w-5 text-blue-600 dark:text-blue-400"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
@@ -162,7 +166,7 @@ export default function Home() {
                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
               />
             </svg>
-            <p className="text-gray-700 font-medium">Generating PDF...</p>
+            <p className="text-gray-700 dark:text-gray-200 font-medium">Generating PDF...</p>
           </div>
         </div>
       )}
