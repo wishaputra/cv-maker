@@ -38,7 +38,7 @@ export default function EducationSection({
     <section aria-labelledby="education-section-title">
       <h2
         id="education-section-title"
-        className="text-lg font-semibold text-gray-900 mb-4"
+        className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4"
       >
         Education
       </h2>
@@ -47,17 +47,17 @@ export default function EducationSection({
         {data.map((entry, index) => (
           <div
             key={entry.id}
-            className="border border-gray-200 rounded-md p-4 space-y-4"
+            className="border border-gray-200 dark:border-gray-700 rounded-md p-4 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-medium text-gray-700">
+              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
                 Education Entry {index + 1}
               </h3>
               <button
                 type="button"
                 onClick={() => handleRemove(index)}
                 aria-label={`Remove education entry ${index + 1}`}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-red-600 hover:text-red-800 hover:bg-red-50 rounded-md transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-red-600 hover:text-red-800 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 rounded-md transition-colors"
               >
                 Remove
               </button>
@@ -66,7 +66,7 @@ export default function EducationSection({
             <div>
               <label
                 htmlFor={`education-${index}-institution`}
-                className="block text-sm font-medium text-gray-700 mb-1"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
               >
                 Institution
               </label>
@@ -79,14 +79,14 @@ export default function EducationSection({
                   handleFieldChange(index, "institution", e.target.value)
                 }
                 placeholder="University of Example"
-                className="block w-full min-h-[44px] px-3 py-2 rounded-md border border-gray-300 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="block w-full min-h-[44px] px-3 py-2 rounded-md border border-gray-300 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
             <div>
               <label
                 htmlFor={`education-${index}-degree`}
-                className="block text-sm font-medium text-gray-700 mb-1"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
               >
                 Degree
               </label>
@@ -99,14 +99,14 @@ export default function EducationSection({
                   handleFieldChange(index, "degree", e.target.value)
                 }
                 placeholder="Bachelor of Science"
-                className="block w-full min-h-[44px] px-3 py-2 rounded-md border border-gray-300 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="block w-full min-h-[44px] px-3 py-2 rounded-md border border-gray-300 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
             <div>
               <label
                 htmlFor={`education-${index}-fieldOfStudy`}
-                className="block text-sm font-medium text-gray-700 mb-1"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
               >
                 Field of Study
               </label>
@@ -119,14 +119,14 @@ export default function EducationSection({
                   handleFieldChange(index, "fieldOfStudy", e.target.value)
                 }
                 placeholder="Computer Science"
-                className="block w-full min-h-[44px] px-3 py-2 rounded-md border border-gray-300 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="block w-full min-h-[44px] px-3 py-2 rounded-md border border-gray-300 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
             <div>
               <label
                 htmlFor={`education-${index}-graduationDate`}
-                className="block text-sm font-medium text-gray-700 mb-1"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
               >
                 Graduation Date
               </label>
@@ -139,7 +139,7 @@ export default function EducationSection({
                   handleFieldChange(index, "graduationDate", e.target.value)
                 }
                 placeholder="May 2024"
-                className="block w-full min-h-[44px] px-3 py-2 rounded-md border border-gray-300 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="block w-full min-h-[44px] px-3 py-2 rounded-md border border-gray-300 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function EducationSection({
         onClick={handleAdd}
         disabled={data.length >= MAX_ENTRIES}
         aria-label="Add education entry"
-        className="mt-4 min-w-[44px] min-h-[44px] px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-md border border-blue-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-50"
+        className="mt-4 min-w-[44px] min-h-[44px] px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 dark:text-blue-400 dark:hover:text-blue-300 dark:bg-transparent dark:hover:bg-gray-800 rounded-md border border-blue-200 dark:border-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-50"
       >
         + Add Education
       </button>

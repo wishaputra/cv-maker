@@ -23,7 +23,7 @@ export default function SummarySection({ value, onChange }: SummarySectionProps)
     <section aria-labelledby="summary-heading">
       <h2
         id="summary-heading"
-        className="text-lg font-semibold text-gray-900 mb-4"
+        className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4"
       >
         Professional Summary
       </h2>
@@ -31,7 +31,7 @@ export default function SummarySection({ value, onChange }: SummarySectionProps)
       <div className="space-y-1">
         <label
           htmlFor="summary"
-          className="block text-sm font-medium text-gray-700"
+          className="block text-sm font-medium text-gray-700 dark:text-gray-300"
         >
           Summary
         </label>
@@ -43,17 +43,17 @@ export default function SummarySection({ value, onChange }: SummarySectionProps)
           maxLength={MAX_CHARACTERS}
           rows={5}
           placeholder="Write a brief professional summary highlighting your experience, skills, and career objectives..."
-          className="w-full min-h-[44px] rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 resize-y"
+          className="w-full min-h-[44px] rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 dark:bg-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:focus:border-blue-400 dark:focus:ring-blue-400 resize-y"
           aria-describedby="summary-char-count"
         />
         <p
           id="summary-char-count"
           className={`text-xs text-right ${
             characterCount >= MAX_CHARACTERS
-              ? "text-red-600"
+              ? "text-red-600 dark:text-red-400"
               : characterCount >= MAX_CHARACTERS * 0.9
-              ? "text-yellow-600"
-              : "text-gray-500"
+              ? "text-yellow-600 dark:text-yellow-400"
+              : "text-gray-500 dark:text-gray-400"
           }`}
         >
           {characterCount}/{MAX_CHARACTERS} characters
